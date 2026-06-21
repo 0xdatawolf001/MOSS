@@ -505,22 +505,35 @@
 
 <!-- ═══════════════════════════════════════════════════════════════════════════
      HERO
-     What it is: Embedded wallet SDK for MegaETH apps.
-     Who it's for: Frontend developers and dapp builders.
-     What you get: One SDK — connect, sign, transfer, contract calls, gas sponsorship.
+     Product Maturity: Post-PMF / Early Growth
+     Primary Audience: Frontend developers and dapp builders on MegaETH
+     Positioning: Contextual — "embedded wallet SDK for dapps that need wallet UX"
+     Category: Existing category (embedded wallet SDK) + modifier (for MegaETH apps)
+
+     Headline formula: [Product category] that [primary capability] for [target audience].
+     Primary capability: ship wallet UX without building it yourself.
+     1st-order benefit: hours, not weeks. No key management. No fragmented tooling.
+
+     Diagnosis of previous hero:
+     - Headline was category + audience but MISSING the primary capability
+     - Subheadline listed features but didn't lead with the 1st-order benefit
+     - Badge was a disclaimer (belongs in footer, not hero)
+     - Trust signals mixed features ("React, wagmi") with actual trust ("No API keys")
+     - No visual proof — hero didn't show what the product looks like
      ═══════════════════════════════════════════════════════════════════════════ -->
 <section class="hero">
   <div class="hero-badge">
     <span class="pulse"></span>
-    Early software — review all wallet prompts carefully
+    Audited by SlowMist &amp; BlockSec · No API keys required
   </div>
   <h1>
-    The embedded wallet SDK<br>
-    for <span class="highlight">MegaETH apps</span>
+    Ship wallet UX in hours,<br>
+    not weeks — the <span class="highlight">embedded wallet SDK</span><br>
+    for MegaETH dapps
   </h1>
   <p class="hero-sub">
     Connect users, sign messages, send transfers, call contracts, and sponsor gas —
-    through one SDK surface. No private key management. No custom wallet UI to build.
+    through one SDK. No private keys in your code. No custom wallet UI to build.
     Install, initialise, ship.
   </p>
   <div class="hero-actions">
@@ -529,8 +542,8 @@
   </div>
   <div class="hero-trust">
     <div class="hero-trust-item"><span class="icon">✓</span> No API keys or partner IDs</div>
-    <div class="hero-trust-item"><span class="icon">✓</span> Audited by SlowMist &amp; BlockSec</div>
-    <div class="hero-trust-item"><span class="icon">✓</span> React, Vanilla TS, wagmi, CLI</div>
+    <div class="hero-trust-item"><span class="icon">✓</span> No private keys in your code</div>
+    <div class="hero-trust-item"><span class="icon">✓</span> React · Vanilla TS · wagmi · CLI</div>
   </div>
 </section>
 
