@@ -1,0 +1,795 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>MOSS Wallet SDK — Embedded Wallet for MegaETH Apps</title>
+<style>
+  *, *::before, *::after { box-sizing: border-box; margin: 0; padding: 0; }
+
+  :root {
+    --bg: #ffffff;
+    --bg-subtle: #f7f8fa;
+    --bg-code: #f0f2f5;
+    --text: #1a1a2e;
+    --text-muted: #5a6078;
+    --text-light: #8891a5;
+    --accent: #6c5ce7;
+    --accent-hover: #5a4bd1;
+    --accent-light: #eeebfd;
+    --green: #00b894;
+    --green-light: #e6f9f3;
+    --red: #e74c3c;
+    --red-light: #fdf0ef;
+    --border: #e4e7ed;
+    --border-light: #eef0f3;
+    --radius: 12px;
+    --radius-sm: 8px;
+    --shadow: 0 2px 8px rgba(0,0,0,0.06);
+    --shadow-lg: 0 8px 32px rgba(0,0,0,0.10);
+    --font: -apple-system, BlinkMacSystemFont, 'Segoe UI', Roboto, sans-serif;
+    --font-mono: 'SF Mono', 'Fira Code', 'Cascadia Code', monospace;
+  }
+
+  body {
+    font-family: var(--font);
+    color: var(--text);
+    background: var(--bg);
+    line-height: 1.6;
+    -webkit-font-smoothing: antialiased;
+  }
+
+  /* ── Navigation ── */
+  .nav {
+    position: sticky;
+    top: 0;
+    z-index: 100;
+    background: rgba(255,255,255,0.92);
+    backdrop-filter: blur(12px);
+    border-bottom: 1px solid var(--border-light);
+    padding: 0 2rem;
+    height: 60px;
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+  }
+  .nav-logo {
+    font-weight: 700;
+    font-size: 1.1rem;
+    color: var(--text);
+    text-decoration: none;
+    display: flex;
+    align-items: center;
+    gap: 0.5rem;
+  }
+  .nav-logo .dot {
+    width: 8px; height: 8px;
+    background: var(--accent);
+    border-radius: 50%;
+  }
+  .nav-links {
+    display: flex;
+    gap: 1.5rem;
+    align-items: center;
+  }
+  .nav-links a {
+    color: var(--text-muted);
+    text-decoration: none;
+    font-size: 0.9rem;
+    font-weight: 500;
+    transition: color 0.15s;
+  }
+  .nav-links a:hover { color: var(--text); }
+  .nav-cta {
+    background: var(--accent);
+    color: #fff !important;
+    padding: 0.45rem 1.1rem;
+    border-radius: var(--radius-sm);
+    font-weight: 600;
+    transition: background 0.15s;
+  }
+  .nav-cta:hover { background: var(--accent-hover); }
+
+  /* ── Hero ── */
+  .hero {
+    padding: 5rem 2rem 4rem;
+    text-align: center;
+    max-width: 820px;
+    margin: 0 auto;
+  }
+  .hero-badge {
+    display: inline-flex;
+    align-items: center;
+    gap: 0.4rem;
+    background: var(--accent-light);
+    color: var(--accent);
+    font-size: 0.8rem;
+    font-weight: 600;
+    padding: 0.35rem 0.85rem;
+    border-radius: 100px;
+    margin-bottom: 1.5rem;
+  }
+  .hero-badge .pulse {
+    width: 6px; height: 6px;
+    background: var(--accent);
+    border-radius: 50%;
+    animation: pulse 2s infinite;
+  }
+  @keyframes pulse {
+    0%, 100% { opacity: 1; }
+    50% { opacity: 0.4; }
+  }
+  .hero h1 {
+    font-size: 3rem;
+    font-weight: 800;
+    line-height: 1.15;
+    letter-spacing: -0.03em;
+    margin-bottom: 1.2rem;
+    color: var(--text);
+  }
+  .hero h1 .highlight {
+    background: linear-gradient(135deg, var(--accent), #a29bfe);
+    -webkit-background-clip: text;
+    -webkit-text-fill-color: transparent;
+    background-clip: text;
+  }
+  .hero-sub {
+    font-size: 1.15rem;
+    color: var(--text-muted);
+    max-width: 600px;
+    margin: 0 auto 2rem;
+    line-height: 1.7;
+  }
+  .hero-actions {
+    display: flex;
+    gap: 1rem;
+    justify-content: center;
+    flex-wrap: wrap;
+    margin-bottom: 2.5rem;
+  }
+  .btn {
+    display: inline-flex;
+    align-items: center;
+    gap: 0.5rem;
+    padding: 0.75rem 1.5rem;
+    border-radius: var(--radius-sm);
+    font-size: 0.95rem;
+    font-weight: 600;
+    text-decoration: none;
+    cursor: pointer;
+    transition: all 0.15s;
+    border: none;
+  }
+  .btn-primary {
+    background: var(--accent);
+    color: #fff;
+    box-shadow: 0 2px 12px rgba(108,92,231,0.35);
+  }
+  .btn-primary:hover {
+    background: var(--accent-hover);
+    transform: translateY(-1px);
+    box-shadow: 0 4px 16px rgba(108,92,231,0.4);
+  }
+  .btn-secondary {
+    background: var(--bg-subtle);
+    color: var(--text);
+    border: 1px solid var(--border);
+  }
+  .btn-secondary:hover {
+    background: var(--border-light);
+  }
+  .hero-trust {
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    gap: 2rem;
+    flex-wrap: wrap;
+    color: var(--text-light);
+    font-size: 0.85rem;
+  }
+  .hero-trust-item {
+    display: flex;
+    align-items: center;
+    gap: 0.4rem;
+  }
+  .hero-trust-item .icon { color: var(--green); font-weight: 700; }
+
+  /* ── Problem Section ── */
+  .section {
+    padding: 4rem 2rem;
+    max-width: 1080px;
+    margin: 0 auto;
+  }
+  .section-label {
+    font-size: 0.75rem;
+    font-weight: 700;
+    text-transform: uppercase;
+    letter-spacing: 0.08em;
+    color: var(--accent);
+    margin-bottom: 0.75rem;
+  }
+  .section h2 {
+    font-size: 2rem;
+    font-weight: 800;
+    letter-spacing: -0.02em;
+    margin-bottom: 1rem;
+    line-height: 1.2;
+  }
+  .section-sub {
+    font-size: 1.05rem;
+    color: var(--text-muted);
+    max-width: 640px;
+    margin-bottom: 2.5rem;
+    line-height: 1.7;
+  }
+
+  .problem-grid {
+    display: grid;
+    grid-template-columns: repeat(auto-fit, minmax(280px, 1fr));
+    gap: 1.25rem;
+  }
+  .problem-card {
+    background: var(--bg-subtle);
+    border: 1px solid var(--border-light);
+    border-radius: var(--radius);
+    padding: 1.5rem;
+    transition: box-shadow 0.15s;
+  }
+  .problem-card:hover { box-shadow: var(--shadow); }
+  .problem-card .card-icon {
+    font-size: 1.5rem;
+    margin-bottom: 0.75rem;
+  }
+  .problem-card h3 {
+    font-size: 1rem;
+    font-weight: 700;
+    margin-bottom: 0.4rem;
+  }
+  .problem-card p {
+    font-size: 0.9rem;
+    color: var(--text-muted);
+    line-height: 1.6;
+  }
+
+  /* ── Solution Section ── */
+  .solution {
+    background: var(--bg-subtle);
+    border-top: 1px solid var(--border-light);
+    border-bottom: 1px solid var(--border-light);
+  }
+  .solution-inner {
+    padding: 4rem 2rem;
+    max-width: 1080px;
+    margin: 0 auto;
+  }
+  .solution-diagram {
+    background: var(--bg);
+    border: 1px solid var(--border);
+    border-radius: var(--radius);
+    padding: 2rem;
+    margin-top: 2rem;
+  }
+  .diagram-row {
+    display: flex;
+    align-items: center;
+    gap: 1rem;
+    padding: 0.75rem 0;
+    border-bottom: 1px solid var(--border-light);
+  }
+  .diagram-row:last-child { border-bottom: none; }
+  .diagram-step {
+    width: 32px; height: 32px;
+    background: var(--accent-light);
+    color: var(--accent);
+    border-radius: 50%;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    font-size: 0.8rem;
+    font-weight: 700;
+    flex-shrink: 0;
+  }
+  .diagram-label {
+    font-weight: 600;
+    font-size: 0.95rem;
+    min-width: 140px;
+  }
+  .diagram-desc {
+    font-size: 0.85rem;
+    color: var(--text-muted);
+    flex: 1;
+  }
+  .diagram-code {
+    font-family: var(--font-mono);
+    font-size: 0.78rem;
+    background: var(--bg-code);
+    padding: 0.3rem 0.6rem;
+    border-radius: 4px;
+    color: var(--accent);
+    white-space: nowrap;
+  }
+
+  /* ── Value Props ── */
+  .value-props {
+    display: grid;
+    grid-template-columns: repeat(auto-fit, minmax(300px, 1fr));
+    gap: 1.5rem;
+    margin-top: 2rem;
+  }
+  .value-prop {
+    border: 1px solid var(--border);
+    border-radius: var(--radius);
+    padding: 1.75rem;
+    transition: box-shadow 0.15s;
+    background: var(--bg);
+  }
+  .value-prop:hover { box-shadow: var(--shadow); }
+  .value-prop .vp-icon {
+    width: 40px; height: 40px;
+    border-radius: var(--radius-sm);
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    font-size: 1.2rem;
+    margin-bottom: 1rem;
+  }
+  .vp-icon.purple { background: var(--accent-light); }
+  .vp-icon.green { background: var(--green-light); }
+  .vp-icon.red { background: var(--red-light); }
+  .value-prop h3 {
+    font-size: 1.05rem;
+    font-weight: 700;
+    margin-bottom: 0.5rem;
+  }
+  .value-prop p {
+    font-size: 0.9rem;
+    color: var(--text-muted);
+    line-height: 1.6;
+    margin-bottom: 0.75rem;
+  }
+  .value-prop .vp-detail {
+    font-family: var(--font-mono);
+    font-size: 0.78rem;
+    background: var(--bg-code);
+    padding: 0.6rem 0.8rem;
+    border-radius: var(--radius-sm);
+    color: var(--text-muted);
+    overflow-x: auto;
+  }
+
+  /* ── Code Example ── */
+  .code-section {
+    background: #1a1a2e;
+    color: #e0e0e0;
+    padding: 4rem 2rem;
+  }
+  .code-section-inner {
+    max-width: 800px;
+    margin: 0 auto;
+  }
+  .code-section .section-label { color: #a29bfe; }
+  .code-section h2 { color: #fff; }
+  .code-section .section-sub { color: #8891a5; }
+  .code-block {
+    background: #12122a;
+    border: 1px solid #2a2a4a;
+    border-radius: var(--radius);
+    padding: 1.5rem;
+    font-family: var(--font-mono);
+    font-size: 0.85rem;
+    line-height: 1.8;
+    overflow-x: auto;
+    margin-top: 1.5rem;
+  }
+  .code-block .kw { color: #c792ea; }
+  .code-block .fn { color: #82aaff; }
+  .code-block .str { color: #c3e88d; }
+  .code-block .cm { color: #546e7a; }
+  .code-block .tp { color: #ffcb6b; }
+
+  /* ── Integration Paths ── */
+  .paths {
+    display: grid;
+    grid-template-columns: repeat(auto-fit, minmax(220px, 1fr));
+    gap: 1rem;
+    margin-top: 2rem;
+  }
+  .path-card {
+    border: 1px solid var(--border);
+    border-radius: var(--radius);
+    padding: 1.25rem;
+    text-align: center;
+    transition: all 0.15s;
+    background: var(--bg);
+    text-decoration: none;
+    color: var(--text);
+    display: block;
+  }
+  .path-card:hover {
+    border-color: var(--accent);
+    box-shadow: var(--shadow);
+    transform: translateY(-2px);
+  }
+  .path-card .path-icon { font-size: 1.8rem; margin-bottom: 0.5rem; }
+  .path-card h4 {
+    font-size: 0.95rem;
+    font-weight: 700;
+    margin-bottom: 0.3rem;
+  }
+  .path-card p {
+    font-size: 0.8rem;
+    color: var(--text-muted);
+  }
+
+  /* ── CTA ── */
+  .cta {
+    background: linear-gradient(135deg, #6c5ce7, #a29bfe);
+    padding: 4rem 2rem;
+    text-align: center;
+    color: #fff;
+  }
+  .cta h2 {
+    font-size: 2rem;
+    font-weight: 800;
+    margin-bottom: 0.75rem;
+  }
+  .cta p {
+    font-size: 1.05rem;
+    opacity: 0.9;
+    margin-bottom: 2rem;
+    max-width: 500px;
+    margin-left: auto;
+    margin-right: auto;
+  }
+  .cta .btn-primary {
+    background: #fff;
+    color: var(--accent);
+    box-shadow: 0 2px 12px rgba(0,0,0,0.15);
+  }
+  .cta .btn-primary:hover {
+    background: #f0f0f0;
+    transform: translateY(-1px);
+  }
+  .cta .btn-secondary {
+    background: rgba(255,255,255,0.15);
+    color: #fff;
+    border-color: rgba(255,255,255,0.3);
+  }
+  .cta .btn-secondary:hover {
+    background: rgba(255,255,255,0.25);
+  }
+
+  /* ── Footer ── */
+  .footer {
+    background: var(--bg-subtle);
+    border-top: 1px solid var(--border-light);
+    padding: 2rem;
+    text-align: center;
+    color: var(--text-light);
+    font-size: 0.85rem;
+  }
+  .footer a {
+    color: var(--text-muted);
+    text-decoration: none;
+  }
+  .footer a:hover { color: var(--accent); }
+
+  /* ── Responsive ── */
+  @media (max-width: 640px) {
+    .hero h1 { font-size: 2.2rem; }
+    .hero-sub { font-size: 1rem; }
+    .section h2 { font-size: 1.6rem; }
+    .nav-links { display: none; }
+    .diagram-row { flex-wrap: wrap; }
+  }
+</style>
+</head>
+<body>
+
+<!-- ═══════════════════════════════════════════════════════════════════════════
+     NAVIGATION
+     ═══════════════════════════════════════════════════════════════════════════ -->
+<nav class="nav">
+  <a href="#" class="nav-logo">
+    <span class="dot"></span>
+    MOSS Wallet SDK
+  </a>
+  <div class="nav-links">
+    <a href="#problem">Why MOSS</a>
+    <a href="#features">Features</a>
+    <a href="#quickstart">Quickstart</a>
+    <a href="#docs">Docs</a>
+    <a href="https://github.com/megaeth-labs" class="nav-cta">GitHub →</a>
+  </div>
+</nav>
+
+<!-- ═══════════════════════════════════════════════════════════════════════════
+     HERO
+     What it is: Embedded wallet SDK for MegaETH apps.
+     Who it's for: Frontend developers and dapp builders.
+     What you get: One SDK — connect, sign, transfer, contract calls, gas sponsorship.
+     ═══════════════════════════════════════════════════════════════════════════ -->
+<section class="hero">
+  <div class="hero-badge">
+    <span class="pulse"></span>
+    Early software — review all wallet prompts carefully
+  </div>
+  <h1>
+    The embedded wallet SDK<br>
+    for <span class="highlight">MegaETH apps</span>
+  </h1>
+  <p class="hero-sub">
+    Connect users, sign messages, send transfers, call contracts, and sponsor gas —
+    through one SDK surface. No private key management. No custom wallet UI to build.
+    Install, initialise, ship.
+  </p>
+  <div class="hero-actions">
+    <a href="#quickstart" class="btn btn-primary">Get Started — 5 min →</a>
+    <a href="https://github.com/megaeth-labs/wallet-cli" class="btn btn-secondary">View on GitHub</a>
+  </div>
+  <div class="hero-trust">
+    <div class="hero-trust-item"><span class="icon">✓</span> No API keys or partner IDs</div>
+    <div class="hero-trust-item"><span class="icon">✓</span> Audited by SlowMist &amp; BlockSec</div>
+    <div class="hero-trust-item"><span class="icon">✓</span> React, Vanilla TS, wagmi, CLI</div>
+  </div>
+</section>
+
+<!-- ═══════════════════════════════════════════════════════════════════════════
+     PROBLEM SECTION
+     The pain of wallet integration: key management, gas UX, fragmented tooling.
+     ═══════════════════════════════════════════════════════════════════════════ -->
+<section class="section" id="problem">
+  <div class="section-label">The Problem</div>
+  <h2>Wallet integration is where dapps go to die</h2>
+  <p class="section-sub">
+    You're building on MegaETH. Your users need to connect, sign, and transact.
+    But wallet integration means choosing between three bad options — all of which
+    slow you down and put your users at risk.
+  </p>
+  <div class="problem-grid">
+    <div class="problem-card">
+      <div class="card-icon">🔑</div>
+      <h3>Raw EOA management</h3>
+      <p>You handle private keys directly. One mistake and user funds are gone. You're responsible for key storage, signing, nonce management, and gas estimation. This is not a problem you want to own.</p>
+    </div>
+    <div class="problem-card">
+      <div class="card-icon">⛽</div>
+      <h3>Gas UX kills onboarding</h3>
+      <p>Users need ETH for gas before they can do anything. They have to bridge, swap, or buy — before they've even seen your app. Most never come back.</p>
+    </div>
+    <div class="problem-card">
+      <div class="card-icon">🧩</div>
+      <h3>Fragmented tooling</h3>
+      <p>One library for connections, another for signing, another for contract calls, another for session keys. Each has its own types, its own error shapes, its own mental model. Integration takes weeks.</p>
+    </div>
+  </div>
+</section>
+
+<!-- ═══════════════════════════════════════════════════════════════════════════
+     SOLUTION SECTION
+     MOSS: one SDK, one iframe, one mental model.
+     ═══════════════════════════════════════════════════════════════════════════ -->
+<section class="solution" id="solution">
+  <div class="solution-inner">
+    <div class="section-label">The Solution</div>
+    <h2>One SDK. One iframe. Zero key management.</h2>
+    <p class="section-sub">
+      MOSS embeds a hosted wallet iframe in your app and exposes every wallet action
+      through a single <code>mega</code> object. Your app controls when to prompt the user.
+      The wallet handles everything else — keys, signing, gas, session grants.
+    </p>
+    <div class="solution-diagram">
+      <div class="diagram-row">
+        <div class="diagram-step">1</div>
+        <div class="diagram-label">Install</div>
+        <div class="diagram-desc">Add the SDK to your project</div>
+        <div class="diagram-code">npm i @megaeth-labs/wallet-sdk</div>
+      </div>
+      <div class="diagram-row">
+        <div class="diagram-step">2</div>
+        <div class="diagram-label">Initialise</div>
+        <div class="diagram-desc">Create the wallet iframe and bridge at app boot</div>
+        <div class="diagram-code">mega.initialise(&#123; network &#125;)</div>
+      </div>
+      <div class="diagram-row">
+        <div class="diagram-step">3</div>
+        <div class="diagram-label">Connect</div>
+        <div class="diagram-desc">User authenticates via passkey — no seed phrase</div>
+        <div class="diagram-code">mega.connect()</div>
+      </div>
+      <div class="diagram-row">
+        <div class="diagram-step">4</div>
+        <div class="diagram-label">Transact</div>
+        <div class="diagram-desc">Transfer, sign, call contracts, swap — one method each</div>
+        <div class="diagram-code">mega.transfer(...) / callContract(...)</div>
+      </div>
+      <div class="diagram-row">
+        <div class="diagram-step">5</div>
+        <div class="diagram-label">Automate</div>
+        <div class="diagram-desc">Grant scoped permissions for silent, repeated execution</div>
+        <div class="diagram-code">mega.grantPermissions(...)</div>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- ═══════════════════════════════════════════════════════════════════════════
+     VALUE PROPOSITIONS 1-3
+     Three core arguments for why MOSS.
+     ═══════════════════════════════════════════════════════════════════════════ -->
+<section class="section" id="features">
+  <div class="section-label">Why MOSS</div>
+  <h2>Everything your dapp needs. Nothing it doesn't.</h2>
+  <p class="section-sub">
+    MOSS gives you 19 methods that cover the full wallet lifecycle — from connection
+    to automation. No more stitching together five libraries. No more guessing at types.
+  </p>
+  <div class="value-props">
+    <div class="value-prop">
+      <div class="vp-icon purple">🛡️</div>
+      <h3>No private keys in your code</h3>
+      <p>
+        Keys live in a hosted iframe, scoped to your app's origin. Your code never
+        touches key material. You request actions; the wallet approves and signs.
+        This is the security model — not an afterthought.
+      </p>
+      <div class="vp-detail">// Your app never sees a private key
+await mega.transfer({ to, amount, type: 'native' });
+// Wallet prompts → user confirms → tx submitted</div>
+    </div>
+    <div class="value-prop">
+      <div class="vp-icon green">⛽</div>
+      <h3>Gas sponsorship built in</h3>
+      <p>
+        Users can pay gas with ETH, USDm, or USDT0 — no required ETH balance.
+        Or you can sponsor gas entirely via a paymaster endpoint you control.
+        Set rate limits, budget caps, and contract allowlists on your server.
+      </p>
+      <div class="vp-detail">// Sponsor gas for your users
+mega.initialise({
+  sponsorUrl: 'https://your-api.com/sponsor',
+  sponsorMode: 'app-only',
+});</div>
+    </div>
+    <div class="value-prop">
+      <div class="vp-icon red">🤖</div>
+      <h3>Session keys for automation</h3>
+      <p>
+        Grant scoped permissions once — contract calls, spend limits, expiry windows —
+        and your app (or an AI agent) can execute matching actions without repeated
+        prompts. Revoke anytime. Least-privilege by default.
+      </p>
+      <div class="vp-detail">// Grant narrow permissions
+mega.grantPermissions({
+  permissions: {
+    expiry: now + 3600,
+    permissions: {
+      calls: [{ to: vault, signature: 'rebalance()' }],
+      spend: [{ limit: 200000000000000000n, period: 'day' }],
+    },
+  },
+});</div>
+    </div>
+  </div>
+</section>
+
+<!-- ═══════════════════════════════════════════════════════════════════════════
+     QUICKSTART CODE EXAMPLE
+     Show the code. Developers trust code, not claims.
+     ═══════════════════════════════════════════════════════════════════════════ -->
+<section class="code-section" id="quickstart">
+  <div class="code-section-inner">
+    <div class="section-label">Quickstart</div>
+    <h2>From zero to first transaction in 5 minutes</h2>
+    <p class="section-sub">
+      Install, initialise, connect, transfer. That's it. No API keys, no partner IDs,
+      no environment variables. The SDK communicates directly with the hosted MOSS wallet.
+    </p>
+    <div class="code-block">
+<span class="cm"># Install</span>
+<span class="fn">npm</span> install @megaeth-labs/wallet-sdk
+
+<span class="cm"># Use</span>
+<span class="kw">import</span> &#123; mega &#125; <span class="kw">from</span> <span class="str">'@megaeth-labs/wallet-sdk'</span>;
+<span class="kw">import</span> &#123; parseEther &#125; <span class="kw">from</span> <span class="str">'viem'</span>;
+
+<span class="cm">// 1. Initialise once at app boot</span>
+<span class="kw">await</span> <span class="fn">mega.initialise</span>(&#123; <span class="tp">network</span>: <span class="str">'testnet'</span> &#125;);
+
+<span class="cm">// 2. Connect user (triggers passkey auth)</span>
+<span class="kw">const</span> &#123; status, address &#125; = <span class="kw">await</span> <span class="fn">mega.connect</span>();
+<span class="kw">if</span> (status === <span class="str">'connected'</span>) &#123;
+  console.<span class="fn">log</span>(<span class="str">'Connected:'</span>, address);
+&#125;
+
+<span class="cm">// 3. Send a transfer</span>
+<span class="kw">const</span> result = <span class="kw">await</span> <span class="fn">mega.transfer</span>(&#123;
+  <span class="tp">type</span>: <span class="str">'native'</span>,
+  <span class="tp">to</span>: <span class="str">'0xRecipientAddress'</span>,
+  <span class="tp">amount</span>: <span class="fn">parseEther</span>(<span class="str">'0.1'</span>).<span class="fn">toString</span>(),
+&#125;);
+
+<span class="kw">if</span> (result.status === <span class="str">'approved'</span>) &#123;
+  console.<span class="fn">log</span>(<span class="str">'Hash:'</span>, result.receipt.hash);
+&#125;
+    </div>
+  </div>
+</section>
+
+<!-- ═══════════════════════════════════════════════════════════════════════════
+     INTEGRATION PATHS
+     Pick your track: Core SDK, React, wagmi, CLI, Server Verify.
+     ═══════════════════════════════════════════════════════════════════════════ -->
+<section class="section" id="docs">
+  <div class="section-label">Pick a Track</div>
+  <h2>Integrate the way you already work</h2>
+  <p class="section-sub">
+    MOSS ships four packages for four integration patterns. Same wallet, same security
+    model, same types — different surfaces for different stacks.
+  </p>
+  <div class="paths">
+    <a href="https://docs.megaeth.com/moss-docs/core-sdk/installation" class="path-card">
+      <div class="path-icon">📦</div>
+      <h4>Core SDK</h4>
+      <p>Vanilla TS / Vue / Svelte. Direct access to the <code>mega</code> object. No framework dependencies.</p>
+    </a>
+    <a href="https://docs.megaeth.com/moss-docs/react-sdk/overview" class="path-card">
+      <div class="path-icon">⚛️</div>
+      <h4>React SDK</h4>
+      <p><code>MegaProvider</code> + hooks. TanStack Query semantics. React 19 ready.</p>
+    </a>
+    <a href="https://docs.megaeth.com/moss-docs/react-sdk/wagmi-connector" class="path-card">
+      <div class="path-icon">🔗</div>
+      <h4>Wagmi Connector</h4>
+      <p>Already using wagmi? Drop MOSS in as a connector. Same viem/chains config.</p>
+    </a>
+    <a href="https://docs.megaeth.com/moss-docs/wallet/server-verify" class="path-card">
+      <div class="path-icon">🖥️</div>
+      <h4>Server Verify</h4>
+      <p>SIWE verification for backend auth. Challenge-response + JWT. Express.js ready.</p>
+    </a>
+    <a href="https://docs.megaeth.com/moss-docs/wallet/cli" class="path-card">
+      <div class="path-icon">💻</div>
+      <h4>MOSS CLI</h4>
+      <p>Terminal, scripting, CI. Delegated session keys with spend limits and call scope.</p>
+    </a>
+    <a href="https://docs.megaeth.com/moss-docs/wallet/ai-agent-guide" class="path-card">
+      <div class="path-icon">🤖</div>
+      <h4>AI Agent Guide</h4>
+      <p>Policy-first patterns for agent-driven execution. Scoped permissions, instant revoke.</p>
+    </a>
+  </div>
+</section>
+
+<!-- ═══════════════════════════════════════════════════════════════════════════
+     CTA
+     ═══════════════════════════════════════════════════════════════════════════ -->
+<section class="cta">
+  <h2>Ship wallet UX in hours, not weeks</h2>
+  <p>
+    One install. One initialise. One connect. Your users are transacting.
+    No key management. No gas headaches. No fragmented tooling.
+  </p>
+  <div style="display:flex;gap:1rem;justify-content:center;flex-wrap:wrap;">
+    <a href="https://docs.megaeth.com/moss-docs/wallet/quickstart" class="btn btn-primary">Read the Quickstart →</a>
+    <a href="https://github.com/megaeth-labs" class="btn btn-secondary">GitHub</a>
+  </div>
+</section>
+
+<!-- ═══════════════════════════════════════════════════════════════════════════
+     FOOTER
+     ═══════════════════════════════════════════════════════════════════════════ -->
+<footer class="footer">
+  <p>
+    MOSS Wallet SDK by <a href="https://megaeth.com">MegaETH</a> ·
+    <a href="https://docs.megaeth.com/moss-docs">Full Documentation</a> ·
+    <a href="https://github.com/megaeth-labs">GitHub</a> ·
+    <a href="mailto:integrations@megaeth.com">integrations@megaeth.com</a>
+  </p>
+  <p style="margin-top:0.5rem;font-size:0.78rem;">
+    Audited by SlowMist &amp; BlockSec · Early software — use narrow, scoped keys and review all wallet prompts carefully
+  </p>
+</footer>
+
+</body>
+</html>
