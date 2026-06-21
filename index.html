@@ -3,7 +3,7 @@
 <head>
 <meta charset="UTF-8">
 <meta name="viewport" content="width=device-width, initial-scale=1.0">
-<title>MOSS Wallet SDK — Embedded Wallet for MegaETH Apps</title>
+<title>MOSS Wallet SDK — Add a Wallet to Your App in Minutes</title>
 <style>
   *, *::before, *::after { box-sizing: border-box; margin: 0; padding: 0; }
 
@@ -505,45 +505,31 @@
 
 <!-- ═══════════════════════════════════════════════════════════════════════════
      HERO
-     Product Maturity: Post-PMF / Early Growth
-     Primary Audience: Frontend developers and dapp builders on MegaETH
-     Positioning: Contextual — "embedded wallet SDK for dapps that need wallet UX"
-     Category: Existing category (embedded wallet SDK) + modifier (for MegaETH apps)
-
-     Headline formula: [Product category] that [primary capability] for [target audience].
-     Primary capability: ship wallet UX without building it yourself.
-     1st-order benefit: hours, not weeks. No key management. No fragmented tooling.
-
-     Diagnosis of previous hero:
-     - Headline was category + audience but MISSING the primary capability
-     - Subheadline listed features but didn't lead with the 1st-order benefit
-     - Badge was a disclaimer (belongs in footer, not hero)
-     - Trust signals mixed features ("React, wagmi") with actual trust ("No API keys")
-     - No visual proof — hero didn't show what the product looks like
+     Audience: Junior developers and tinkerers. Plain language. No jargon.
+     Every word should be understandable by someone who's built a basic web app.
      ═══════════════════════════════════════════════════════════════════════════ -->
 <section class="hero">
   <div class="hero-badge">
     <span class="pulse"></span>
-    Audited by SlowMist &amp; BlockSec · No API keys required
+    Audited by SlowMist &amp; BlockSec · No sign-up or API keys needed
   </div>
   <h1>
-    Ship wallet UX in hours,<br>
-    not weeks — the <span class="highlight">embedded wallet SDK</span><br>
-    for MegaETH dapps
+    Add a wallet to your app<br>
+    in <span class="highlight">minutes, not days</span>
   </h1>
   <p class="hero-sub">
-    Connect users, sign messages, send transfers, call contracts, and sponsor gas —
-    through one SDK. No private keys in your code. No custom wallet UI to build.
-    Install, initialise, ship.
+    MOSS gives your users a wallet they can open with a fingerprint or face scan —
+    no seed phrases, no browser extensions. One install, a few lines of code,
+    and your app can send transactions, sign messages, and pay gas for users.
   </p>
   <div class="hero-actions">
-    <a href="#quickstart" class="btn btn-primary">Get Started — 5 min →</a>
+    <a href="#quickstart" class="btn btn-primary">Try the Quickstart →</a>
     <a href="https://github.com/megaeth-labs/wallet-cli" class="btn btn-secondary">View on GitHub</a>
   </div>
   <div class="hero-trust">
-    <div class="hero-trust-item"><span class="icon">✓</span> No API keys or partner IDs</div>
+    <div class="hero-trust-item"><span class="icon">✓</span> No seed phrases or browser extensions</div>
     <div class="hero-trust-item"><span class="icon">✓</span> No private keys in your code</div>
-    <div class="hero-trust-item"><span class="icon">✓</span> React · Vanilla TS · wagmi · CLI</div>
+    <div class="hero-trust-item"><span class="icon">✓</span> Works with React, vanilla JS, wagmi, or CLI</div>
   </div>
 </section>
 
@@ -562,18 +548,18 @@
   <div class="problem-grid">
     <div class="problem-card">
       <div class="card-icon">🔑</div>
-      <h3>Raw EOA management</h3>
-      <p>You handle private keys directly. One mistake and user funds are gone. You're responsible for key storage, signing, nonce management, and gas estimation. This is not a problem you want to own.</p>
+      <h3>You handle private keys yourself</h3>
+      <p>Your app stores or manages users' secret keys. One bug and their money is gone. You're on the hook for security, key storage, and keeping track of pending transactions. This is a hard problem you don't want to solve.</p>
     </div>
     <div class="problem-card">
       <div class="card-icon">⛽</div>
-      <h3>Gas UX kills onboarding</h3>
-      <p>Users need ETH for gas before they can do anything. They have to bridge, swap, or buy — before they've even seen your app. Most never come back.</p>
+      <h3>Gas fees block new users</h3>
+      <p>Before anyone can use your app, they need crypto for gas fees. They have to find an exchange, buy some, and transfer it over — before they've even seen what your app does. Most people give up.</p>
     </div>
     <div class="problem-card">
       <div class="card-icon">🧩</div>
-      <h3>Fragmented tooling</h3>
-      <p>One library for connections, another for signing, another for contract calls, another for session keys. Each has its own types, its own error shapes, its own mental model. Integration takes weeks.</p>
+      <h3>Five libraries, five ways of doing things</h3>
+      <p>One library to connect wallets, another to sign messages, another for transactions, another for session keys. Each works differently. Each has its own error types. Getting them all to work together takes weeks.</p>
     </div>
   </div>
 </section>
@@ -587,9 +573,9 @@
     <div class="section-label">The Solution</div>
     <h2>One SDK. One iframe. Zero key management.</h2>
     <p class="section-sub">
-      MOSS embeds a hosted wallet iframe in your app and exposes every wallet action
-      through a single <code>mega</code> object. Your app controls when to prompt the user.
-      The wallet handles everything else — keys, signing, gas, session grants.
+      MOSS puts a wallet inside your app — users sign in with a fingerprint or face scan,
+      no seed phrase needed. Your app asks the wallet to do things (send money, sign a message);
+      the wallet asks the user to confirm, then does it. Your code never touches private keys.
     </p>
     <div class="solution-diagram">
       <div class="diagram-row">
@@ -613,13 +599,13 @@
       <div class="diagram-row">
         <div class="diagram-step">4</div>
         <div class="diagram-label">Transact</div>
-        <div class="diagram-desc">Transfer, sign, call contracts, swap — one method each</div>
+        <div class="diagram-desc">Send money, sign messages, interact with smart contracts</div>
         <div class="diagram-code">mega.transfer(...) / callContract(...)</div>
       </div>
       <div class="diagram-row">
         <div class="diagram-step">5</div>
         <div class="diagram-label">Automate</div>
-        <div class="diagram-desc">Grant scoped permissions for silent, repeated execution</div>
+        <div class="diagram-desc">Let your app repeat actions without asking every time</div>
         <div class="diagram-code">mega.grantPermissions(...)</div>
       </div>
     </div>
@@ -642,23 +628,23 @@
       <div class="vp-icon purple">🛡️</div>
       <h3>No private keys in your code</h3>
       <p>
-        Keys live in a hosted iframe, scoped to your app's origin. Your code never
-        touches key material. You request actions; the wallet approves and signs.
-        This is the security model — not an afterthought.
+        Keys live inside the MOSS wallet, locked to your app's domain. Your code never
+        sees them. You ask the wallet to do something; the user confirms; the wallet does it.
+        Security without the liability.
       </p>
       <div class="vp-detail">// Your app never sees a private key
 await mega.transfer({ to, amount, type: 'native' });
-// Wallet prompts → user confirms → tx submitted</div>
+// Wallet asks user → user confirms → transaction sent</div>
     </div>
     <div class="value-prop">
       <div class="vp-icon green">⛽</div>
-      <h3>Gas sponsorship built in</h3>
+      <h3>Pay gas for your users</h3>
       <p>
-        Users can pay gas with ETH, USDm, or USDT0 — no required ETH balance.
-        Or you can sponsor gas entirely via a paymaster endpoint you control.
-        Set rate limits, budget caps, and contract allowlists on your server.
+        Users can pay gas with ETH, USDm, or USDT0 — they don't even need ETH to start.
+        Or you can cover gas entirely through a simple server endpoint you control.
+        Set spending limits and contract allowlists on your end.
       </p>
-      <div class="vp-detail">// Sponsor gas for your users
+      <div class="vp-detail">// Cover gas fees for your users
 mega.initialise({
   sponsorUrl: 'https://your-api.com/sponsor',
   sponsorMode: 'app-only',
@@ -666,13 +652,13 @@ mega.initialise({
     </div>
     <div class="value-prop">
       <div class="vp-icon red">🤖</div>
-      <h3>Session keys for automation</h3>
+      <h3>Let your app act for the user</h3>
       <p>
-        Grant scoped permissions once — contract calls, spend limits, expiry windows —
-        and your app (or an AI agent) can execute matching actions without repeated
-        prompts. Revoke anytime. Least-privilege by default.
+        Give your app permission to do specific things — like rebalancing a vault or
+        claiming rewards — without bugging the user every time. Set limits and expiry.
+        User can revoke anytime. Least access by default.
       </p>
-      <div class="vp-detail">// Grant narrow permissions
+      <div class="vp-detail">// Allow specific actions, nothing more
 mega.grantPermissions({
   permissions: {
     expiry: now + 3600,
@@ -695,8 +681,8 @@ mega.grantPermissions({
     <div class="section-label">Quickstart</div>
     <h2>From zero to first transaction in 5 minutes</h2>
     <p class="section-sub">
-      Install, initialise, connect, transfer. That's it. No API keys, no partner IDs,
-      no environment variables. The SDK communicates directly with the hosted MOSS wallet.
+      Install, initialise, connect, send a transaction. That's it. No sign-up, no API keys,
+      no environment variables. The SDK talks directly to the MOSS wallet.
     </p>
     <div class="code-block">
 <span class="cm"># Install</span>
@@ -744,32 +730,32 @@ mega.grantPermissions({
     <a href="https://docs.megaeth.com/moss-docs/core-sdk/installation" class="path-card">
       <div class="path-icon">📦</div>
       <h4>Core SDK</h4>
-      <p>Vanilla TS / Vue / Svelte. Direct access to the <code>mega</code> object. No framework dependencies.</p>
+      <p>Vanilla TypeScript or any framework. Direct access to all wallet methods. No dependencies.</p>
     </a>
     <a href="https://docs.megaeth.com/moss-docs/react-sdk/overview" class="path-card">
       <div class="path-icon">⚛️</div>
       <h4>React SDK</h4>
-      <p><code>MegaProvider</code> + hooks. TanStack Query semantics. React 19 ready.</p>
+      <p>Context provider + hooks for React apps. Works with React 19.</p>
     </a>
     <a href="https://docs.megaeth.com/moss-docs/react-sdk/wagmi-connector" class="path-card">
       <div class="path-icon">🔗</div>
       <h4>Wagmi Connector</h4>
-      <p>Already using wagmi? Drop MOSS in as a connector. Same viem/chains config.</p>
+      <p>Already using wagmi? Plug MOSS in as a connector. Same config you already have.</p>
     </a>
     <a href="https://docs.megaeth.com/moss-docs/wallet/server-verify" class="path-card">
       <div class="path-icon">🖥️</div>
       <h4>Server Verify</h4>
-      <p>SIWE verification for backend auth. Challenge-response + JWT. Express.js ready.</p>
+      <p>Verify a user's wallet on your backend. Issue your own session tokens after.</p>
     </a>
     <a href="https://docs.megaeth.com/moss-docs/wallet/cli" class="path-card">
       <div class="path-icon">💻</div>
       <h4>MOSS CLI</h4>
-      <p>Terminal, scripting, CI. Delegated session keys with spend limits and call scope.</p>
+      <p>Use MOSS from the terminal — scripts, automation, CI pipelines.</p>
     </a>
     <a href="https://docs.megaeth.com/moss-docs/wallet/ai-agent-guide" class="path-card">
       <div class="path-icon">🤖</div>
       <h4>AI Agent Guide</h4>
-      <p>Policy-first patterns for agent-driven execution. Scoped permissions, instant revoke.</p>
+      <p>Patterns for letting an AI agent act on behalf of a user, with strict limits.</p>
     </a>
   </div>
 </section>
@@ -778,10 +764,10 @@ mega.grantPermissions({
      CTA
      ═══════════════════════════════════════════════════════════════════════════ -->
 <section class="cta">
-  <h2>Ship wallet UX in hours, not weeks</h2>
+  <h2>Your app. Their wallet. Done.</h2>
   <p>
-    One install. One initialise. One connect. Your users are transacting.
-    No key management. No gas headaches. No fragmented tooling.
+    One install. Users sign in with a fingerprint. They're transacting.
+    No seed phrases. No key management. No piecing together five libraries.
   </p>
   <div style="display:flex;gap:1rem;justify-content:center;flex-wrap:wrap;">
     <a href="https://docs.megaeth.com/moss-docs/wallet/quickstart" class="btn btn-primary">Read the Quickstart →</a>
